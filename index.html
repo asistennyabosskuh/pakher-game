@@ -101,6 +101,24 @@ main,footer{position:relative;z-index:1}
 .panel{border:5px solid #fde047;border-radius:30px}
 .promo{border:5px dashed #f97316}
 footer{color:#fff;font-weight:600;text-shadow:1px 1px 0 rgba(76,29,149,.5)}
+
+.k5{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.45) 0 26px,transparent 27px),linear-gradient(145deg,#facc15,#f97316)}
+.k6{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.45) 0 26px,transparent 27px),linear-gradient(145deg,#2dd4bf,#0284c7)}
+.k7{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.45) 0 26px,transparent 27px),linear-gradient(145deg,#fb7185,#dc2626)}
+.k8{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.45) 0 26px,transparent 27px),linear-gradient(145deg,#60a5fa,#7c3aed)}
+.judul-bagian{text-align:center;font-size:clamp(24px,6vw,34px);font-weight:900;margin:38px 0 6px;text-shadow:2px 2px 0 rgba(76,29,149,.6)}
+.sub-bagian{text-align:center;font-weight:700;color:#fff;text-shadow:1px 1px 0 rgba(76,29,149,.5);margin-bottom:18px}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.video-kartu{display:block;text-decoration:none;background:#fff;color:#1e293b;border-radius:20px;padding:18px;border:4px solid #fde047;box-shadow:0 8px 0 rgba(76,29,149,.4)}
+.video-kartu .v-ikon{font-size:42px;display:block}
+.video-kartu h3{font-size:17px;font-weight:900;margin:8px 0 4px;color:#1e1b4b}
+.video-kartu p{font-size:13px;color:#64748b;font-weight:600}
+.video-kartu .tonton{display:inline-block;margin-top:10px;background:#dc2626;color:#fff;font-weight:900;border-radius:999px;padding:7px 18px;font-size:14px}
+.kotak-warna{width:min(220px,60vw);aspect-ratio:1.4;margin:10px auto 20px;border-radius:24px;border:6px solid #e2e8f0}
+.tahap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:520px;margin:0 auto}
+.tahap button{border:3px solid #bae6fd;background:#f0f9ff;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;color:#075985}
+.tahap button.urutan{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.tahap button.salah{background:#fee2e2;border-color:#ef4444}
 </style>
 </head>
 <body>
@@ -137,6 +155,27 @@ footer{color:#fff;font-weight:600;text-shadow:1px 1px 0 rgba(76,29,149,.5)}
     <button class="kartu k4" onclick="buka('memori-panel')">
       <span class="ikon">🃏</span><h2>Memory Card</h2>
       <p>Balik kartunya dan temukan pasangan yang sama. Latih daya ingatmu!</p>
+      <span class="main">▶ MAIN</span>
+    </button>
+
+    <button class="kartu k5" onclick="buka('hitung-panel')">
+      <span class="ikon">🍎</span><h2>Hitung Benda</h2>
+      <p>Hitung apel, bintang, dan balonnya. Ada berapa semuanya?</p>
+      <span class="main">▶ MAIN</span>
+    </button>
+    <button class="kartu k6" onclick="buka('warna-panel')">
+      <span class="ikon">🌈</span><h2>Tebak Warna</h2>
+      <p>Lihat warnanya, tebak namanya. Merah, kuning, hijau, biru!</p>
+      <span class="main">▶ MAIN</span>
+    </button>
+    <button class="kartu k7" onclick="buka('english-panel')">
+      <span class="ikon">🇬🇧</span><h2>English Seru</h2>
+      <p>Belajar bahasa Inggris: cat, dog, apple, dan lainnya.</p>
+      <span class="main">▶ MAIN</span>
+    </button>
+    <button class="kartu k8" onclick="buka('siklus-panel')">
+      <span class="ikon">💧</span><h2>Game Siklus Air</h2>
+      <p>Urutkan perjalanan setetes air: dari laut sampai jadi hujan!</p>
       <span class="main">▶ MAIN</span>
     </button>
   </section>
@@ -184,6 +223,68 @@ footer{color:#fff;font-weight:600;text-shadow:1px 1px 0 rgba(76,29,149,.5)}
     <div class="umpan" id="memUmpan"></div>
     <p class="tengah"><button class="btn" onclick="mulaiMemori()">🔀 Acak Ulang</button></p>
     <button class="tutup" onclick="tutup()">✕ Tutup Permainan</button>
+  </section>
+
+
+  <!-- HITUNG BENDA -->
+  <section class="panel" id="hitung-panel">
+    <h2>🍎 Hitung Benda</h2>
+    <p class="sub">Hitung bendanya, ada berapa?</p>
+    <div class="skorbar"><span>Soal <span id="hitungNo">1</span>/10</span><span>⭐ Skor: <span id="hitungSkor">0</span></span></div>
+    <div class="soal" id="hitungSoal" style="font-size:clamp(30px,8vw,44px);letter-spacing:6px;line-height:1.5">❓</div>
+    <div class="pilihan" id="hitungPilihan"></div>
+    <div class="umpan" id="hitungUmpan"></div>
+    <p class="tengah"><button class="btn" id="hitungMulai" onclick="mulaiHitung()">▶ Mulai Hitung</button></p>
+    <button class="tutup" onclick="tutup()">✕ Tutup Permainan</button>
+  </section>
+
+  <!-- TEBAK WARNA -->
+  <section class="panel" id="warna-panel">
+    <h2>🌈 Tebak Warna</h2>
+    <p class="sub">Warna apa ini?</p>
+    <div class="skorbar"><span>Soal <span id="warnaNo">1</span>/10</span><span>⭐ Skor: <span id="warnaSkor">0</span></span></div>
+    <div class="kotak-warna" id="warnaKotak"></div>
+    <div class="pilihan" id="warnaPilihan"></div>
+    <div class="umpan" id="warnaUmpan"></div>
+    <p class="tengah"><button class="btn" id="warnaMulai" onclick="mulaiWarna()">▶ Mulai Tebak Warna</button></p>
+    <button class="tutup" onclick="tutup()">✕ Tutup Permainan</button>
+  </section>
+
+  <!-- ENGLISH -->
+  <section class="panel" id="english-panel">
+    <h2>🇬🇧 English Seru</h2>
+    <p class="sub">What is this in English? Apa ini dalam bahasa Inggris?</p>
+    <div class="skorbar"><span>Soal <span id="englishNo">1</span>/10</span><span>⭐ Skor: <span id="englishSkor">0</span></span></div>
+    <div class="soal gambar" id="englishGambar">❓</div>
+    <div class="pilihan" id="englishPilihan"></div>
+    <div class="umpan" id="englishUmpan"></div>
+    <p class="tengah"><button class="btn" id="englishMulai" onclick="mulaiEnglish()">▶ Start!</button></p>
+    <button class="tutup" onclick="tutup()">✕ Tutup Permainan</button>
+  </section>
+
+  <!-- SIKLUS AIR -->
+  <section class="panel" id="siklus-panel">
+    <h2>💧 Game Siklus Air</h2>
+    <p class="sub">Tekan tahapan siklus air sesuai urutannya, dari air laut sampai hujan turun!</p>
+    <div class="soal" id="siklusPetunjuk" style="font-size:clamp(20px,5.5vw,28px)">Tekan MULAI, lalu urutkan 6 tahapannya.</div>
+    <div class="tahap" id="siklusTahap"></div>
+    <div class="umpan" id="siklusUmpan"></div>
+    <p class="tengah"><button class="btn" id="siklusMulai" onclick="mulaiSiklus()">▶ Mulai Urutkan</button></p>
+    <button class="tutup" onclick="tutup()">✕ Tutup Permainan</button>
+  </section>
+
+  <!-- VIDEO PEMBELAJARAN -->
+  <h2 class="judul-bagian">📺 Video Pembelajaran Pak Her</h2>
+  <p class="sub-bagian">Nonton dulu videonya, lalu main gamenya. Materi baru tayang setiap hari!</p>
+  <section class="video-grid">
+    <a class="video-kartu" href="https://youtu.be/8kaEzbr3efc" target="_blank" rel="noopener"><span class="v-ikon">🔢</span><h3>Ayo Membilang sampai 10</h3><p>Matematika • Kelas 1</p><span class="tonton">▶ TONTON</span></a>
+    <a class="video-kartu" href="https://youtu.be/Ud7Mv7Or9ac" target="_blank" rel="noopener"><span class="v-ikon">➕</span><h3>Penjumlahan</h3><p>Matematika • Kelas 1</p><span class="tonton">▶ TONTON</span></a>
+    <a class="video-kartu" href="https://youtu.be/GRz75O1tbhU" target="_blank" rel="noopener"><span class="v-ikon">➖</span><h3>Pengurangan</h3><p>Matematika • Kelas 1</p><span class="tonton">▶ TONTON</span></a>
+    <a class="video-kartu" href="https://youtu.be/gySS1GjI8Tg" target="_blank" rel="noopener"><span class="v-ikon">🔷</span><h3>Mengenal Bentuk</h3><p>Matematika • Kelas 1</p><span class="tonton">▶ TONTON</span></a>
+    <a class="video-kartu" href="https://youtu.be/Btvw6MWaUOs" target="_blank" rel="noopener"><span class="v-ikon">🧑‍🤝‍🧑</span><h3>Aku dan Teman-Temanku</h3><p>Bahasa Indonesia • Kelas 1</p><span class="tonton">▶ TONTON</span></a>
+    <a class="video-kartu" href="https://youtu.be/unLy_8agCBs" target="_blank" rel="noopener"><span class="v-ikon">👂</span><h3>Bunyi Apa?</h3><p>Bahasa Indonesia • Kelas 1</p><span class="tonton">▶ TONTON</span></a>
+    <a class="video-kartu" href="https://youtu.be/Q9ila0so_dM" target="_blank" rel="noopener"><span class="v-ikon">🎲</span><h3>Ayo, Bermain!</h3><p>Bahasa Indonesia • Kelas 1</p><span class="tonton">▶ TONTON</span></a>
+    <a class="video-kartu" href="https://www.youtube.com/@PakHerBelajar" target="_blank" rel="noopener"><span class="v-ikon">🎬</span><h3>Semua Video Pak Her</h3><p>Kelas 1–6 • Semua Mapel</p><span class="tonton">▶ KE CHANNEL</span></a>
   </section>
 
   <!-- PROMO WORKSHEET -->
@@ -373,6 +474,106 @@ function balik(btn){
         a.textContent='❓'; b.textContent='❓'; mem.kunci=false;
       },800);
     }
+  }
+}
+
+/* ===== MESIN KUIS UMUM ===== */
+function buatKuis(prefix,total,buatSoal){
+  return {no:0,skor:0,jawaban:null,kunci:false,
+    mulai:function(){this.no=0;this.skor=0;document.getElementById(prefix+'Mulai').style.display='none';this.soal();},
+    soal:function(){
+      this.no++;this.kunci=false;
+      document.getElementById(prefix+'No').textContent=this.no;
+      document.getElementById(prefix+'Skor').textContent=this.skor;
+      document.getElementById(prefix+'Umpan').textContent='';
+      var s=buatSoal(); this.jawaban=s.jawaban;
+      var wadah=document.getElementById(prefix+'Pilihan'); wadah.innerHTML='';
+      var self=this;
+      acak(s.opsi.slice()).forEach(function(o){
+        var btn=document.createElement('button'); btn.textContent=o;
+        if(typeof o==='string'&&o.length>3)btn.style.fontSize='19px';
+        btn.onclick=function(){self.jawab(btn,o);};
+        wadah.appendChild(btn);
+      });
+    },
+    jawab:function(btn,pilih){
+      if(this.kunci)return; this.kunci=true;
+      var umpan=document.getElementById(prefix+'Umpan');
+      if(String(pilih)===String(this.jawaban)){btn.classList.add('benar');this.skor++;tambahBintang(1);umpan.textContent='🎉 Benar! Hebat!';umpan.style.color='#16a34a';}
+      else{btn.classList.add('salah');umpan.textContent='Belum tepat. Jawabannya '+this.jawaban+'. Semangat! 💪';umpan.style.color='#dc2626';}
+      document.getElementById(prefix+'Skor').textContent=this.skor;
+      var self=this;
+      setTimeout(function(){
+        if(self.no>=total){
+          document.getElementById(prefix+'Pilihan').innerHTML='';
+          umpan.textContent='🏆 Selesai! Skormu '+self.skor+' dari '+total+'. '+(self.skor>=8?'Luar biasa! ⭐⭐⭐':'Terus berlatih ya! ⭐');
+          umpan.style.color='#6c3ce9';
+          var m=document.getElementById(prefix+'Mulai'); m.textContent='🔁 Main Lagi'; m.style.display='inline-block';
+        } else self.soal();
+      },1400);
+    }};
+}
+var bendaBank=['🍎','⭐','🎈','🍌','🐥','🌻','⚽','🦋'];
+var kuisHitung=buatKuis('hitung',10,function(){
+  var n=Math.floor(Math.random()*10)+1;
+  var b=bendaBank[Math.floor(Math.random()*bendaBank.length)];
+  document.getElementById('hitungSoal').textContent=Array(n+1).join(b);
+  var opsi=[n]; while(opsi.length<4){var s=n+Math.floor(Math.random()*7)-3; if(s>=1&&opsi.indexOf(s)<0)opsi.push(s);}
+  return {jawaban:n,opsi:opsi};
+});
+function mulaiHitung(){kuisHitung.mulai();}
+var warnaBank=[['Merah','#ef4444'],['Kuning','#facc15'],['Hijau','#22c55e'],['Biru','#3b82f6'],['Ungu','#a855f7'],['Oranye','#f97316'],['Pink','#ec4899'],['Cokelat','#92400e'],['Hitam','#111827'],['Putih','#ffffff']];
+var kuisWarna=buatKuis('warna',10,function(){
+  var item=warnaBank[Math.floor(Math.random()*warnaBank.length)];
+  document.getElementById('warnaKotak').style.background=item[1];
+  var lain=acak(warnaBank.filter(function(w){return w[0]!==item[0];}).slice()).slice(0,3).map(function(w){return w[0];});
+  return {jawaban:item[0],opsi:lain.concat([item[0]])};
+});
+function mulaiWarna(){kuisWarna.mulai();}
+var englishBank=[['🐱','Cat'],['🐶','Dog'],['🍎','Apple'],['🍌','Banana'],['🐟','Fish'],['🦁','Lion'],['🚗','Car'],['⚽','Ball'],['🌻','Flower'],['🐰','Rabbit'],['✈️','Plane'],['🍓','Strawberry']];
+var kuisEnglish=buatKuis('english',10,function(){
+  var item=englishBank[Math.floor(Math.random()*englishBank.length)];
+  document.getElementById('englishGambar').textContent=item[0];
+  var lain=acak(englishBank.filter(function(w){return w[1]!==item[1];}).slice()).slice(0,3).map(function(w){return w[1];});
+  return {jawaban:item[1],opsi:lain.concat([item[1]])};
+});
+function mulaiEnglish(){kuisEnglish.mulai();}
+
+/* ===== SIKLUS AIR ===== */
+var siklusUrutan=['☀️ Evaporasi (air menguap)','🌿 Transpirasi (uap dari tumbuhan)','☁️ Kondensasi (jadi awan)','💨 Adveksi (awan berpindah)','🌧️ Presipitasi (hujan turun)','💧 Akumulasi (air berkumpul)'];
+var siklus={langkah:0};
+function mulaiSiklus(){
+  siklus.langkah=0;
+  document.getElementById('siklusMulai').style.display='none';
+  document.getElementById('siklusUmpan').textContent='';
+  document.getElementById('siklusPetunjuk').textContent='Tekan tahap ke-1 dari 6. Mulai dari air yang kena panas matahari!';
+  var wadah=document.getElementById('siklusTahap'); wadah.innerHTML='';
+  acak(siklusUrutan.slice()).forEach(function(t){
+    var btn=document.createElement('button'); btn.textContent=t;
+    btn.onclick=function(){tekanTahap(btn,t);};
+    wadah.appendChild(btn);
+  });
+}
+function tekanTahap(btn,t){
+  var umpan=document.getElementById('siklusUmpan');
+  if(btn.classList.contains('urutan'))return;
+  if(t===siklusUrutan[siklus.langkah]){
+    btn.classList.add('urutan'); btn.textContent=(siklus.langkah+1)+'. '+t;
+    siklus.langkah++; tambahBintang(1);
+    if(siklus.langkah===6){
+      document.getElementById('siklusPetunjuk').textContent='🏆 Hebat! Urutan siklus airmu sempurna!';
+      umpan.textContent='Evaporasi → Transpirasi → Kondensasi → Adveksi → Presipitasi → Akumulasi. Lalu berputar lagi! 💧';
+      umpan.style.color='#0284c7'; tambahBintang(5);
+      var m=document.getElementById('siklusMulai'); m.textContent='🔁 Main Lagi'; m.style.display='inline-block';
+    } else {
+      document.getElementById('siklusPetunjuk').textContent='Betul! Sekarang tekan tahap ke-'+(siklus.langkah+1)+' dari 6.';
+      umpan.textContent='';
+    }
+  } else {
+    btn.classList.add('salah');
+    umpan.textContent='Belum tepat, coba pikir lagi urutannya. 💪';
+    umpan.style.color='#dc2626';
+    setTimeout(function(){btn.classList.remove('salah');},700);
   }
 }
 </script>
